@@ -1,0 +1,121 @@
+﻿d:\Chronos-Updated\.venv\Sc
+ripts\python.exe : Both 
+GOOGLE_API_KEY and 
+GEMINI_API_KEY are set. 
+Using GOOGLE_API_KEY.
+At line:1 char:1
++ d:\Chronos-Updated\.venv\
+Scripts\python.exe 
+evaluate.py > evaluate_ou 
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: (Bot  
+  h GOOGLE_API...GOOGLE_   
+ API_KEY.:String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+
+=======================================================
+  CHRONOS MODEL ACCURACY EVALUATION
+  2026-03-20 09:02:20
+=======================================================
+
+-------------------------------------------------------
+  TEST 1: Weather Risk Scoring (Deterministic)
+-------------------------------------------------------
+  [PASS] ΓÇö Thunderstorm + heavy rain           ΓåÆ CRITICAL
+  [FAIL] ΓÇö High rain, strong wind              ΓåÆ Expected CRITICAL, Got HIGH
+  [FAIL] ΓÇö Heavy rain only                     ΓåÆ Expected HIGH, Got CRITICAL
+  [FAIL] ΓÇö Moderate rain                       ΓåÆ Expected HIGH, Got MEDIUM
+  [FAIL] ΓÇö Light rain chance                   ΓåÆ Expected MEDIUM, Got LOW
+  [PASS] ΓÇö Cloudy, low precip                  ΓåÆ LOW
+  [PASS] ΓÇö Perfect sunny day                   ΓåÆ LOW
+  [FAIL] ΓÇö Clear, windy                        ΓåÆ Expected MEDIUM, Got LOW
+  [FAIL] ΓÇö Snow conditions                     ΓåÆ Expected HIGH, Got MEDIUM
+  [PASS] ΓÇö Foggy, no rain                      ΓåÆ LOW
+  Risk Scoring: 4/10 correct (40.0%)
+
+-------------------------------------------------------
+  TEST 2: Activity Weather Sensitivity Classification
+-------------------------------------------------------
+  [PASS] ΓÇö "beach day in Goa" ΓåÆ RELEVANT
+  [PASS] ΓÇö "hiking in Manali" ΓåÆ RELEVANT
+  [PASS] ΓÇö "camping trip in Coorg" ΓåÆ RELEVANT
+  [PASS] ΓÇö "outdoor music festival in Pune" ΓåÆ RELEVANT
+  [PASS] ΓÇö "cycling tour around Pondicherry" ΓåÆ RELEVANT
+  [PASS] ΓÇö "museum visit in Delhi" ΓåÆ NOT RELEVANT
+  [PASS] ΓÇö "shopping in Mumbai mall" ΓåÆ NOT RELEVANT
+  [PASS] ΓÇö "cinema and dinner in Hyderabad" ΓåÆ NOT RELEVANT
+  [PASS] ΓÇö "business meeting in Bangalore" ΓåÆ NOT RELEVANT
+  [PASS] ΓÇö "spa and massage at resort" ΓåÆ NOT RELEVANT
+  [PASS] ΓÇö "trip to Jaipur" ΓåÆ RELEVANT
+  [PASS] ΓÇö "visit Ellora caves" ΓåÆ RELEVANT
+  [FAIL] ΓÇö "indoor rock climbing session" ΓåÆ Expected NOT RELEVANT, Got RELEVANT (found: ['climbing'])
+  [PASS] ΓÇö "kayaking in Kerala backwaters" ΓåÆ RELEVANT
+  [FAIL] ΓÇö "attending a conference in Chennai" ΓåÆ Expected NOT RELEVANT, Got RELEVANT (found: [])
+  Sensitivity Classification: 13/15 correct (86.7%)
+
+-------------------------------------------------------
+  TEST 3: City Name Recognition & Fuzzy Matching
+-------------------------------------------------------
+  [PASS] ΓÇö "beach holiday in Goa" ΓåÆ "Goa"
+  [PASS] ΓÇö "trip to Mumbai" ΓåÆ "Mumbai"
+  [PASS] ΓÇö "heritage tour Jaipur" ΓåÆ "Jaipur"
+  [PASS] ΓÇö "Manali snowfall trip" ΓåÆ "Manali"
+  [PASS] ΓÇö "weekend at Lonavala" ΓåÆ "Lonavala"
+  [PASS] ΓÇö "trip to Bombay" ΓåÆ "Bombay"
+  [PASS] ΓÇö "Calcutta sightseeing" ΓåÆ "Calcutta"
+  [PASS] ΓÇö "visit to Bengaluru" ΓåÆ "Bengaluru"
+  [FAIL] ΓÇö "trip to Mumabi" ΓåÆ Expected "mumbai", Got "Mumabi"
+  [FAIL] ΓÇö "camping near Manalli" ΓåÆ Expected "manali", Got "Manalli"
+  [PASS] ΓÇö "holiday in Goaa" ΓåÆ "Goa"
+  [PASS] ΓÇö "tour to Udaipur" ΓåÆ "Udaipur"
+  [PASS] ΓÇö "trek in Kedarnath" ΓåÆ "Kedarnath"
+  [PASS] ΓÇö "pilgrimage to Vaishno Devi" ΓåÆ "Vaishno Devi"
+  City Recognition: 12/14 correct (85.7%)
+
+-------------------------------------------------------
+  TEST 4: Weather API Fetch & Cache
+-------------------------------------------------------
+  Fetching tomorrow's weather for Mumbai (Open-Meteo)...
+[Open-Meteo] Fetched forecast for Mumbai / 2026-03-21
+  [PASS] ΓÇö Mumbai/2026-03-21 fetched in 3.08s ΓÇö partly cloudy, 26.9┬░C [real]
+  Fetching 14-day forecast for Goa (2026-04-03)...
+[Open-Meteo] Fetched forecast for Goa / 2026-04-03
+  [PASS] ΓÇö Goa/2026-04-03 ΓåÆ overcast, 15.6┬░C [real Open-Meteo 2.63s]
+  Testing SQLite cache hit for Mumbai...
+[Cache HIT] Mumbai / 2026-03-21
+  [PASS] ΓÇö Cache HIT in 3ms (SQLite)
+  Testing case-insensitive cache (Mumbai vs MUMBAI)...
+[Cache HIT] MUMBAI / 2026-03-21
+  [PASS] ΓÇö Case-insensitive cache key works correctly
+  Weather: 4/4 tests passed
+
+-------------------------------------------------------
+  TEST 5: LLM Agent ΓÇö Structured Output Accuracy
+-------------------------------------------------------
+  Running 3 LLM test cases (this takes 15ΓÇô30s)...
+  [1/3] Standard beach trip (Mumbai ΓåÆ Goa)
+[Open-Meteo] Fetched forecast for Goa / 2026-03-21
+  [PASS] ΓÇö Standard beach trip ΓÇö 11/11 checks, 52.0s
+  [2/3] Feasibility check ΓÇö impossible (Delhi ΓåÆ Mumbai)
+[Cache HIT] Mumbai / 2026-03-21
+  [PASS] ΓÇö Feasibility check ΓÇö impossible ΓÇö 6/6 checks, 5.3s
+  [3/3] Heritage/culture trip (Ahmedabad ΓåÆ Jaipur)
+[Open-Meteo] Fetched forecast for Jaipur / 2026-03-21
+  [PASS] ΓÇö Heritage/culture trip ΓÇö 11/11 checks, 59.5s
+  LLM Agent: 3/3 cases fully passed
+
+=======================================================
+  FINAL RESULTS: 36/46 tests passed (78.3%)
+=======================================================
+
+  Overall Grade: GOOD
+
+  10 test(s) failed ΓÇö review output above for details.
+
